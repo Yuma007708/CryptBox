@@ -3,6 +3,8 @@
   "name": "cryptbox",
   "main": "src/index.ts",
   "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "cryptbox.mirator-it.com", "custom_domain": true }],
   "observability": { "enabled": true },
 
   "assets": {
@@ -26,7 +28,7 @@
     {
       "binding": "DB",
       "database_name": "cryptbox",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_id": "12413603-208d-418a-9a6f-0b437f3e5a85"
     }
   ],
 
