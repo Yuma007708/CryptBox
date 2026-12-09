@@ -331,6 +331,11 @@ body {
   align-items: start;
 }
 
+/* PC では下部タブバーを出さない */
+.tabbar {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
@@ -350,14 +355,53 @@ body {
     padding: 0 10px 0 4px;
   }
 
-  .nav {
-    flex-direction: row;
-  }
-
+  /* ナビは下部タブバーに移す。ヘッダーにはブランドだけ残す */
+  .nav,
   .nav-divider,
   .sidebar-card,
   .sidebar-spacer {
     display: none;
+  }
+
+  .sidebar {
+    overflow: visible;
+  }
+
+  .layout {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 56px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+
+  .tab-item.active {
+    color: var(--on-accent-soft);
+    font-weight: 600;
   }
 
   .send-grid {
@@ -941,4 +985,27 @@ code {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* オプション設定の折りたたみ（スマホで既定は閉じる） */
+.options-card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+
+.options-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.options-card > summary::after {
+  content: '▾';
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.options-card[open] > summary::after {
+  transform: rotate(180deg);
 }
