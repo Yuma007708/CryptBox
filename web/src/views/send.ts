@@ -141,10 +141,11 @@ export function renderSend(view: HTMLElement): void {
   }
   limitSelect.value = options.maxDownloads === null ? '' : String(options.maxDownloads);
 
+  // スマホでは初期状態で畳み、ファイル選択に集中できるようにする
   const optionsCard = h(
-    'div',
-    { class: 'card' },
-    h('div', { class: 'card-head' }, h('h2', { class: 'card-title' }, 'オプション設定')),
+    'details',
+    { class: 'card options-card' },
+    h('summary', { class: 'card-head' }, h('h2', { class: 'card-title' }, 'オプション設定')),
     h(
       'div',
       { class: 'option-row' },
@@ -180,6 +181,7 @@ export function renderSend(view: HTMLElement): void {
       ),
     ),
   );
+  optionsCard.open = window.matchMedia('(min-width: 901px)').matches;
   right.append(optionsCard);
 
   /* ---------------- Turnstile（送信時だけ生成する） ---------------- */

@@ -88,12 +88,17 @@ function renderShell(active: Route): void {
     ),
   );
 
+  // スマホ用の下部タブバー（PC では CSS で非表示）
+  const tabbar = h('nav', { class: 'tabbar', aria: { label: 'メインメニュー' } });
+  for (const route of ROUTES) tabbar.append(tabItem(route, active));
+
   root.append(
     h(
       'div',
       { class: 'layout' },
       sidebar,
       h('div', { class: 'content' }, h('header', { class: 'topbar' }, themeButton()), view),
+      tabbar,
     ),
   );
 
@@ -110,6 +115,27 @@ function navItem(route: Route, active: Route): HTMLElement {
     },
     icon(route.iconName),
     h('span', {}, route.label),
+  );
+}
+
+const TAB_LABELS: Record<string, string> = {
+  '/': '送る',
+  '/history': '履歴',
+  '/settings': '設定',
+  '/help': 'ヘルプ',
+};
+
+function tabItem(route: Route, active: Route): HTMLElement {
+  return h(
+    'button',
+    {
+      type: 'button',
+      class: route === active ? 'tab-item active' : 'tab-item',
+      aria: { label: route.label, ...(route === active ? { current: 'page' } : {}) },
+      on: { click: () => navigate(route.path) },
+    },
+    icon(route.iconName),
+    h('span', {}, TAB_LABELS[route.path] ?? route.label),
   );
 }
 
