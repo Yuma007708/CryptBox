@@ -23,7 +23,7 @@
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.5.1",
     "@capacitor/ios": "^8.5.1",
-    "@cloudflare/vitest-pool-workers": "^0.22.0",
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
     "@cloudflare/workers-types": "^5.20260901.1",
     "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
