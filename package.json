@@ -20,7 +20,7 @@
   "type": "module",
   "devDependencies": {
     "@capacitor/android": "^8.5.1",
-    "@capacitor/assets": "^3.0.5",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.5.1",
     "@capacitor/ios": "^8.5.1",
     "@cloudflare/vitest-pool-workers": "^0.22.0",
