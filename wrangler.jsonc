@@ -56,8 +56,8 @@
     //   - ここに実際のサイトキーを書き切る（例: "TURNSTILE_SITE_KEY": "0x4AAA..."）
     // のどちらかに統一すること。
     // 運営者名・連絡先（公開値）。GET /api/config で返す。空ならヘルプの節を省略する
-    "OPERATOR_NAME": "",
-    "OPERATOR_CONTACT": ""
+    "OPERATOR_NAME": "世良悠真",
+    "OPERATOR_CONTACT": "https://mirator-it.com/#contact"
     // 削除レシートの保持期間（日）。未設定なら 90 日
     // "RECEIPT_RETENTION_DAYS": "90"
   },
