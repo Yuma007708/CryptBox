@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 import { getServerConfig } from './server-config.js';
 
-export type AdSlotName = 'receive-top' | 'receive-bottom' | 'send-progress';
+export type AdSlotName = 'receive-top' | 'send-progress';
 
 /**
  * 広告枠（ダミー）を返す。広告ネットワークはまだ接続していない —
@@ -21,10 +21,29 @@ export function adSlot(name: AdSlotName): DocumentFragment {
 
   void getServerConfig().then((config) => {
     if (!config.adsEnabled) return;
-    mount.replaceWith(placeholder(name));
+    mount.replaceWith(config.adFrameUrl ? frame(name, config.adFrameUrl) : placeholder(name));
   });
 
   return fragment;
+}
+
+/**
+ * 広告 iframe。別オリジン（ads.mirator-it.com）に閉じ込め、`allow-same-origin` は付けない。
+ * `src` には枠名だけを渡し、`location.hash`（復号鍵）やトークンは絶対に含めない。
+ * リンクを開けるよう popups のみ許可し、遷移先には opener を渡さない。
+ */
+function frame(name: AdSlotName, baseUrl: string): HTMLElement {
+  const url = new URL(baseUrl);
+  url.searchParams.set('slot', name);
+  // sandbox を先に設定してから src を入れる（allow-same-origin は付けない）
+  const iframe = document.createElement('iframe');
+  iframe.className = 'ad-frame';
+  iframe.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+  iframe.setAttribute('referrerpolicy', 'no-referrer');
+  iframe.setAttribute('loading', 'lazy');
+  iframe.title = '広告';
+  iframe.src = url.href;
+  return h('div', { class: 'ad-slot ad-slot-live', dataset: { adSlot: name }, role: 'complementary', aria: { label: '広告' } }, iframe);
 }
 
 /**

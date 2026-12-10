@@ -13,6 +13,8 @@ import {
   allowedAppOrigins,
   receiptRetentionMs,
   adsEnabled,
+  adFrameUrl,
+  AD_FRAME_ORIGIN,
   turnstileSiteKey,
   turnstileHostnames,
   operatorName,
@@ -75,7 +77,9 @@ const ASSET_SECURITY_HEADERS: Record<string, string> = {
   'Content-Security-Policy':
     "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; " +
     "style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
-    "connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; " +
+    "connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com " +
+    AD_FRAME_ORIGIN +
+    '; ' +
     "worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 };
 
@@ -389,6 +393,7 @@ app.get('/api/config', (c) => {
     maxFileSize: maxFileSize(c.env),
     maxExpiryHours: maxExpiryHours(c.env),
     adsEnabled: adsEnabled(c.env),
+    adFrameUrl: adFrameUrl(c.env),
     turnstileSiteKey: turnstileSiteKey(c.env),
     operatorName: operatorName(c.env),
     operatorContact: operatorContact(c.env),

@@ -529,7 +529,6 @@ export function renderReceive(root: HTMLElement, token: string): void {
           '復号はこのブラウザ内で行われます。サーバーは鍵もファイル名も持っていません。',
         ),
       ),
-      adSlot('receive-bottom'),
     );
   }
 }
