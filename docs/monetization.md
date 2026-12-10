@@ -38,6 +38,16 @@
   （広告が必要とするなら iframe の内側で完結させる）。
 - iframe の `src` に URL フラグメント（`#` 以降 = 復号鍵）やトークンを含めない。
 
+### 実装（2026-12）
+
+- `ADS_ENABLED=1` かつ `ADS_FRAME_URL`（https・フラグメントなし）を設定すると、各枠は
+  `ads.mirator-it.com` などの別オリジンページを `sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"` の
+  iframe で表示する。URL に渡すのは枠の名前（`?slot=`）だけ。
+- CSP は `web/public/_headers` の `frame-src` に `https://ads.mirator-it.com` を足しただけ（`script-src` は不変）。
+- 配信元は Google AdSense を想定（運営者の判断）。パーソナライズ広告と Cookie を伴うため、
+  上の「非追跡」方針とは別に、プライバシーポリシーへの記載と Cookie 同意の表示が必要。
+  AdSense が sandbox（`allow-same-origin` なし）で配信されない場合は、受信ページ以外の枠に限定する。
+
 ## 濫用対策（公開前に必須）
 
 1. **Cloudflare Turnstile** をアップロード開始（`POST /api/uploads`）に要求する。

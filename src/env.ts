@@ -31,6 +31,12 @@ export interface Env {
   /** "1" のとき広告枠（ダミー）を表示する。未設定なら無効 */
   ADS_ENABLED?: string;
 
+  /**
+   * 広告を表示する別オリジンのページ URL（https のみ）。ADS_ENABLED=1 のときに
+   * sandbox 付き iframe で読み込む。未設定ならダミー枠を表示する。
+   */
+  ADS_FRAME_URL?: string;
+
   /** Turnstile のサイトキー（公開値）。クライアントに `GET /api/config` で返す */
   TURNSTILE_SITE_KEY?: string;
 
@@ -148,6 +154,21 @@ export function maxExpiryHours(env: Env): number {
 /** 広告枠（ダミー）を表示するか。広告ネットワークは未接続で、レイアウトのみ */
 export function adsEnabled(env: Env): boolean {
   return env.ADS_ENABLED === '1';
+}
+
+/**
+ * 広告 iframe の URL。ADS_ENABLED=1 かつ https の URL（フラグメントなし・
+ * 認証情報なし）のときだけ返す。それ以外は null（ダミー枠にフォールバック）
+ */
+export function adsFrameUrl(env: Env): string | null {
+  if (!adsEnabled(env) || !env.ADS_FRAME_URL) return null;
+  try {
+    const url = new URL(env.ADS_FRAME_URL);
+    if (url.protocol !== 'https:' || url.hash || url.username || url.password) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
 }
 
 export function downloadGraceMs(env: Env): number {

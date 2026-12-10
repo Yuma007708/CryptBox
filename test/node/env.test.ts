@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adsEnabled, maxExpiryHours, maxFileSize, type Env } from '../../src/env.js';
+import { adsEnabled, adsFrameUrl, maxExpiryHours, maxFileSize, type Env } from '../../src/env.js';
 
 /**
  * `MAX_FILE_SIZE` / `MAX_EXPIRY_HOURS` はセルフホスト者が環境変数で変える想定。
@@ -38,6 +38,22 @@ describe('maxExpiryHours', () => {
   it('不正な値（0 以下・非数値）は既定値にフォールバックする', () => {
     expect(maxExpiryHours(mockEnv({ MAX_EXPIRY_HOURS: '0' }))).toBe(168);
     expect(maxExpiryHours(mockEnv({ MAX_EXPIRY_HOURS: 'nope' }))).toBe(168);
+  });
+});
+
+describe('adsFrameUrl', () => {
+  it('無効・未設定・https 以外・フラグメント付きは null', () => {
+    const url = 'https://ads.example.com/slot.html';
+    expect(adsFrameUrl(mockEnv({ ADS_FRAME_URL: url }))).toBeNull();
+    expect(adsFrameUrl(mockEnv({ ADS_ENABLED: '1' }))).toBeNull();
+    expect(adsFrameUrl(mockEnv({ ADS_ENABLED: '1', ADS_FRAME_URL: 'http://ads.example.com/' }))).toBeNull();
+    expect(adsFrameUrl(mockEnv({ ADS_ENABLED: '1', ADS_FRAME_URL: `${url}#key` }))).toBeNull();
+    expect(adsFrameUrl(mockEnv({ ADS_ENABLED: '1', ADS_FRAME_URL: 'not a url' }))).toBeNull();
+  });
+
+  it('有効な https URL はそのまま返す', () => {
+    const url = 'https://ads.example.com/slot.html';
+    expect(adsFrameUrl(mockEnv({ ADS_ENABLED: '1', ADS_FRAME_URL: url }))).toBe(url);
   });
 });
 

@@ -21,10 +21,31 @@ export function adSlot(name: AdSlotName): DocumentFragment {
 
   void getServerConfig().then((config) => {
     if (!config.adsEnabled) return;
-    mount.replaceWith(placeholder(name));
+    mount.replaceWith(config.adsFrameUrl ? adFrame(name, config.adsFrameUrl) : placeholder(name));
   });
 
   return fragment;
+}
+
+/**
+ * 広告は別オリジンのページを sandbox 付き iframe で読み込む。
+ * - `allow-same-origin` は付けない（付けると隔離が消え、本体の鍵・平文に届きうる）
+ * - URL には枠の名前だけを渡し、`location.hash`（復号鍵）やトークンは渡さない
+ * - リファラも送らない
+ */
+function adFrame(name: AdSlotName, base: string): HTMLElement {
+  const url = new URL(base);
+  url.searchParams.set('slot', name);
+  // sandbox は src より先に設定する（読み込み開始前に隔離を確定させる）
+  const frame = document.createElement('iframe');
+  frame.className = 'ad-frame';
+  frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+  frame.setAttribute('referrerpolicy', 'no-referrer');
+  frame.setAttribute('loading', 'lazy');
+  frame.setAttribute('scrolling', 'no');
+  frame.title = '広告';
+  frame.src = url.toString();
+  return h('div', { class: 'ad-slot ad-slot-live', dataset: { adSlot: name }, role: 'complementary', aria: { label: '広告' } }, frame);
 }
 
 /**

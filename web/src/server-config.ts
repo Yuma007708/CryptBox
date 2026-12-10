@@ -4,6 +4,8 @@ export interface ServerConfig {
   maxFileSize: number;
   maxExpiryHours: number;
   adsEnabled: boolean;
+  /** 広告 iframe の URL（https）。null ならダミー枠 */
+  adsFrameUrl?: string | null;
   /** Cloudflare Turnstile のサイトキー。未設定（セルフホストで無効化）なら null */
   turnstileSiteKey: string | null;
   /** 運営者名。未設定ならヘルプの「運営者情報」節を省略する */
