@@ -46,7 +46,7 @@
     // これを超える expiresIn / expiresAt はサーバーが 400 で拒否する
     "MAX_EXPIRY_HOURS": "168",
     // 広告枠（ダミー）の表示。"1" で有効。広告ネットワークは未接続で、レイアウトのみ
-    "ADS_ENABLED": "0",
+    "ADS_ENABLED": "1",
     // 広告 iframe の URL（https://ads.mirator-it.com 配下のみ有効。ADS_ENABLED=1 のときだけ使う）
     "AD_FRAME_URL": "https://ads.mirator-it.com/",
     // TURNSTILE_SITE_KEY はここに書かない。
