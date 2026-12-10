@@ -17,7 +17,9 @@
     // /d/<token> のような擬似パスも index.html に落とす
     "not_found_handling": "single-page-application",
     // API を Worker 側で先に処理する
-    "run_worker_first": ["/api/*"]
+    // ads.mirator-it.com のトップ(/)も Worker で受けて広告ページを返すため "/" と "/index.html" も含める
+    // （静的アセットが先に返ると ads ホストで本体の SPA が出てしまう）
+    "run_worker_first": ["/api/*", "/", "/index.html"]
   },
 
   "r2_buckets": [
