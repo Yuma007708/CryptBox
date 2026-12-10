@@ -1,3 +1,4 @@
+import { AD_FRAME_HOST, serveAdFrame } from './ads-frame';
 import { Hono } from 'hono';
 import type { Env } from './env.js';
 import {
@@ -1726,7 +1727,11 @@ export async function purge(
 }
 
 export default {
-  fetch: app.fetch,
+  fetch(request, env, ctx) {
+    // 広告 iframe 用ホスト（別オリジン）は静的ページだけ返す。本体の API・CSP とは切り離す
+    if (new URL(request.url).hostname === AD_FRAME_HOST) return serveAdFrame(request);
+    return app.fetch(request, env, ctx);
+  },
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(
       purge(env).then((result) => {

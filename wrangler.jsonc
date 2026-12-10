@@ -4,7 +4,11 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-08-01",
   "workers_dev": false,
-  "routes": [{ "pattern": "cryptbox.mirator-it.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "cryptbox.mirator-it.com", "custom_domain": true },
+    // 広告 iframe 用の別オリジン。同じ Worker がホスト名で振り分ける（src/ads-frame.ts）
+    { "pattern": "ads.mirator-it.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true },
 
   "assets": {
