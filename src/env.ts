@@ -30,6 +30,8 @@ export interface Env {
 
   /** "1" のとき広告枠（ダミー）を表示する。未設定なら無効 */
   ADS_ENABLED?: string;
+  /** 広告 iframe の URL。`AD_FRAME_ORIGIN` と同一オリジンの https のみ有効 */
+  AD_FRAME_URL?: string;
 
   /** Turnstile のサイトキー（公開値）。クライアントに `GET /api/config` で返す */
   TURNSTILE_SITE_KEY?: string;
@@ -148,6 +150,27 @@ export function maxExpiryHours(env: Env): number {
 /** 広告枠（ダミー）を表示するか。広告ネットワークは未接続で、レイアウトのみ */
 export function adsEnabled(env: Env): boolean {
   return env.ADS_ENABLED === '1';
+}
+
+/** 広告 iframe を読み込んでよい唯一のオリジン。CSP の frame-src と必ず一致させる */
+export const AD_FRAME_ORIGIN = 'https://ads.mirator-it.com';
+
+/**
+ * 広告 iframe の URL。`ADS_ENABLED=1` かつ `AD_FRAME_URL` が `AD_FRAME_ORIGIN` 配下の
+ * https URL のときだけ返す。それ以外は null（枠はダミー表示になる）。
+ * クエリとフラグメント（# 以降＝復号鍵に近い領域）は常に取り除く。
+ */
+export function adFrameUrl(env: Env): string | null {
+  if (!adsEnabled(env) || !env.AD_FRAME_URL) return null;
+  try {
+    const url = new URL(env.AD_FRAME_URL);
+    if (url.origin !== AD_FRAME_ORIGIN) return null;
+    url.hash = '';
+    url.search = '';
+    return url.href;
+  } catch {
+    return null;
+  }
 }
 
 export function downloadGraceMs(env: Env): number {

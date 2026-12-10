@@ -4,6 +4,8 @@ export interface ServerConfig {
   maxFileSize: number;
   maxExpiryHours: number;
   adsEnabled: boolean;
+  /** 広告 iframe の URL（ads.mirator-it.com 配下）。未設定ならダミー枠 */
+  adFrameUrl: string | null;
   /** Cloudflare Turnstile のサイトキー。未設定（セルフホストで無効化）なら null */
   turnstileSiteKey: string | null;
   /** 運営者名。未設定ならヘルプの「運営者情報」節を省略する */
@@ -22,6 +24,7 @@ const FALLBACK: ServerConfig = {
   maxFileSize: 5 * 1024 * 1024 * 1024,
   maxExpiryHours: 168,
   adsEnabled: false,
+  adFrameUrl: null,
   turnstileSiteKey: null,
   operatorName: null,
   operatorContact: null,
