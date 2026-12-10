@@ -29,12 +29,12 @@
 ### 実装済みの広告枠（2026-12）
 
 - 広告は `https://ads.mirator-it.com`（別オリジン）の静的ページを `sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"` の iframe で表示する。
-  `allow-same-origin` は付けない。中身は `ads/index.html`（自前スポンサー枠。スクリプトなし）。
+  `allow-same-origin` は付けない。中身は `ads/public/index.html`（自前スポンサー枠。スクリプトなし）。
 - 枠は受信ページ上部（`receive-top`）と送信中（`send-progress`）の 2 か所のみ。受信ページ下部は廃止（邪魔にならないため）。
 - 有効化: `ADS_ENABLED=1` かつ `AD_FRAME_URL` が `https://ads.mirator-it.com` 配下のとき。
   Worker は他オリジンの値を無視し（ダミー枠にフォールバック）、クエリ・フラグメントを除去する。
 - CSP は `frame-src` に `https://ads.mirator-it.com` を足しただけ。`script-src` は変更していない。
-- 配信手順: `ads/` を ads.mirator-it.com の静的サイトとして公開 → 表示確認 → `ADS_ENABLED` を `"1"` にしてデプロイ。
+- 配信手順: `ads/`（`cd ads && npx wrangler deploy`）を ads.mirator-it.com の静的サイトとして公開 → 表示確認 → `ADS_ENABLED` を `"1"` にしてデプロイ。
 
 ### 広告を入れるときの CSP 制約（絶対に守る）
 
