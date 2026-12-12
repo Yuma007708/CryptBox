@@ -10,6 +10,8 @@
     { "pattern": "ads.mirator-it.com", "custom_domain": true }
   ],
   "observability": { "enabled": true },
+  // @sentry/cloudflare が非同期コンテキストに使う
+  "compatibility_flags": ["nodejs_als"],
 
   "assets": {
     "directory": "./web/dist",
@@ -65,6 +67,8 @@
     // のどちらかに統一すること。
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGnvqiju9TrWXauD",
     // 運営者名・連絡先（公開値）。GET /api/config で返す。空ならヘルプの節を省略する
+    // Sentry の DSN（公開値）。エラー・トレース・ログの送信先
+    "SENTRY_DSN": "https://c36bad735d9345c583fd8b5249e350aa@o4512583756742656.ingest.us.sentry.io/4512585758277632",
     "OPERATOR_NAME": "世良悠真",
     "OPERATOR_CONTACT": "https://mirator-it.com/#contact"
     // 削除レシートの保持期間（日）。未設定なら 90 日
