@@ -1,4 +1,7 @@
 export interface Env {
+  /** Sentry の DSN（公開値）。未設定なら送信しない */
+  SENTRY_DSN?: string;
+
   DB: D1Database;
   BUCKET: R2Bucket;
   ASSETS: Fetcher;

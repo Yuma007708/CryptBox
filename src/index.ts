@@ -1,5 +1,7 @@
 import { AD_FRAME_HOST, serveAdFrame } from './ads-frame';
 import { Hono } from 'hono';
+import * as Sentry from '@sentry/cloudflare';
+import { sentryOptions } from './sentry.js';
 import type { Env } from './env.js';
 import {
   GRANT_TTL_MS,
@@ -142,6 +144,7 @@ app.use('/api/*', async (c, next) => {
 app.onError((err, c) => {
   if (err instanceof BadRequest) return c.json({ error: err.message }, 400);
   console.error('unhandled error', err);
+  Sentry.captureException(err);
   return c.json({ error: 'サーバー内部エラー' }, 500);
 });
 
@@ -1726,7 +1729,7 @@ export async function purge(
   };
 }
 
-export default {
+export default Sentry.withSentry((env: Env) => sentryOptions(env), {
   fetch(request, env, ctx) {
     // 広告 iframe 用ホスト（別オリジン）は静的ページだけ返す。本体の API・CSP とは切り離す
     if (new URL(request.url).hostname === AD_FRAME_HOST) return serveAdFrame(request);
@@ -1741,4 +1744,4 @@ export default {
       }),
     );
   },
-} satisfies ExportedHandler<Env>;
+} satisfies ExportedHandler<Env>);
