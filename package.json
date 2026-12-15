@@ -19,29 +19,29 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@capacitor/android": "^8.5.1",
+    "@capacitor/android": "^8.7.1",
     "@capacitor/assets": "^4.0.0",
-    "@capacitor/cli": "^8.5.1",
-    "@capacitor/ios": "^8.5.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
     "@cloudflare/vitest-pool-workers": "^0.23.0",
-    "@cloudflare/workers-types": "^5.20260901.1",
+    "@cloudflare/workers-types": "^5.20261214.1",
     "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
-    "vite": "^8.2.2",
+    "vite": "^8.4.4",
     "vitest": "^4.1.11",
-    "wrangler": "^4.127.1"
+    "wrangler": "^4.173.1"
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^8.0.1",
     "@capacitor/app": "^8.1.1",
-    "@capacitor/core": "^8.5.1",
+    "@capacitor/core": "^8.7.1",
     "@capacitor/filesystem": "^8.1.3",
     "@capacitor/share": "^8.0.1",
     "@capacitor/status-bar": "^8.0.3",
     "@capawesome/capacitor-file-picker": "^8.0.5",
     "@sentry/cloudflare": "^11.27.0",
-    "hash-wasm": "^4.12.0",
-    "hono": "^5.0.0"
+    "hash-wasm": "^4.13.0",
+    "hono": "^5.0.3"
   },
   "scripts": {
     "dev": "npm run build:web && wrangler dev",
